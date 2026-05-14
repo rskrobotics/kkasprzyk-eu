@@ -1,0 +1,19 @@
+---
+import Base from "@/layouts/Base.astro";
+
+interface Props {
+	frontmatter: {
+		title: string;
+		description?: string;
+	};
+}
+
+const { frontmatter } = Astro.props;
+---
+
+<Base meta={{ title: frontmatter.title, description: frontmatter.description }}>
+	<h1 class="title mb-12">{frontmatter.title}</h1>
+	<div class="prose prose-sm prose-cactus max-w-none">
+		<slot />
+	</div>
+</Base>
